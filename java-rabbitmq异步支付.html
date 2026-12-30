@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>Java-RabbitMQ异步支付</title><meta charset="utf-8"/><link rel="preload" href="./index-c987ee09.css" as="style"/><link rel="preload" href="./prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Mao-Design的博客"/><meta property="og:title" content="Java-RabbitMQ异步支付"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Java-RabbitMQ异步支付"/><meta name="twitter:description" content="GitHub链接：Java_Code_template/RabbitMQ-Asynchronous-Payment at main · mao-design/Java_Code_template 1."/><meta property="og:description" content="GitHub链接：Java_Code_template/RabbitMQ-Asynchronous-Payment at main · mao-design/Java_Code_template 1."/><meta property="og:image:alt" content="GitHub链接：Java_Code_template/RabbitMQ-Asynchronous-Payment at main · mao-design/Java_Code_template 1."/><meta property="twitter:domain" content="mao-design.github.io"/><meta property="og:url" content="https://mao-design.github.io/java-rabbitmq异步支付"/><meta property="twitter:url" content="https://mao-design.github.io/java-rabbitmq异步支付"/><link rel="icon" href="./static/icon.png"/><meta name="description" content="GitHub链接：Java_Code_template/RabbitMQ-Asynchronous-Payment at main · mao-design/Java_Code_template 1."/><meta name="generator" content="Quartz"/><link href="./index-c987ee09.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-a76f1489.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-caf7c009.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="./static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="./prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("./static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://mao-design.github.io/java-rabbitmq异步支付-og-image.webp"/><meta property="og:image:url" content="https://mao-design.github.io/java-rabbitmq异步支付-og-image.webp"/><meta name="twitter:image" content="https://mao-design.github.io/java-rabbitmq异步支付-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="java-rabbitmq异步支付" data-basepath><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href=".">Mao-Design的博客</a></h2><div class="desktop-only"><div class="recent-notes"><h3>最近的文章</h3><ul class="recent-ul"><li class="recent-li"><div class="section"><div class="desc"><h3><a href="./java-ruoyi" class="internal">Java-RuoYi</a></h3></div><p class="meta"><time datetime="2026-12-30T14:55:33.164Z">2026年12月30日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="./java-rabbitmq异步支付" class="internal">Java-RabbitMQ异步支付</a></h3></div><p class="meta"><time datetime="2026-10-13T00:00:00.000Z">2026年10月13日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="./java-aop实现接口限流" class="internal">Java-AOP实现接口限流</a></h3></div><p class="meta"><time datetime="2026-10-03T00:00:00.000Z">2026年10月03日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="./redis-缓存" class="internal">Redis 缓存</a></h3></div><p class="meta"><time datetime="2026-10-01T00:00:00.000Z">2026年10月01日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="./spring-ai-alibaba-ai客服" class="internal">Spring AI Alibaba-AI客服</a></h3></div><p class="meta"><time datetime="2026-10-01T00:00:00.000Z">2026年10月01日</time></p></div></li></ul></div></div><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="搜索" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索内容..." placeholder="搜索内容..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="暗色模式"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="阅读模式"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="阅读模式"><title>阅读模式</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;((a, b) => { const pinned = (n) => (n.data &amp;&amp; n.data.title === \&quot;时间线\&quot;) || n.slug === \&quot;时间线.base\&quot;; if (pinned(a)) return -1; if (pinned(b)) return 1; if (a.isFolder === b.isFolder) { return (a.displayName || \&quot;\&quot;).localeCompare(b.displayName || \&quot;\&quot;, undefined, { numeric: true, sensitivity: \&quot;base\&quot; }); } return a.isFolder ? -1 : 1; })&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-2" aria-label="探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>全部文章</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-2" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="./">首页</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Java-RabbitMQ异步支付</a></div></nav><h1 class="article-title">Java-RabbitMQ异步支付</h1><p class="content-meta"><span class="content-meta-item">创建时间：<time datetime="2026-10-13T00:00:00.000Z">2026年10月13日</time></span><span class="content-meta-item">更新时间：<time datetime="2026-10-13T00:00:00.000Z">2026年10月13日</time></span><span class="content-meta-item">16分钟阅读</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p>GitHub链接：<a href="https://github.com/mao-design/Java_Code_template/tree/main/RabbitMQ-Asynchronous-Payment" class="external external-link">Java_Code_template/RabbitMQ-Asynchronous-Payment at main · mao-design/Java_Code_template<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<h1 id="1-这个-demo-主要解决什么问题">1. 这个 Demo 主要解决什么问题？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-这个-demo-主要解决什么问题" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>假设用户买一件 100 元的商品。</p>
+<p>用户点击支付之后，后端需要处理的并不只是“弹出支付宝二维码”。</p>
+<p>它还必须保证：</p>
+<ul>
+<li>用户真的付款后，订单才能变成已支付。</li>
+<li>支付宝通知重复到达，订单不能重复处理。</li>
+<li>用户一直不付款，订单最终可以关闭。</li>
+<li>RabbitMQ 故障后，原本要执行的任务不能凭空消失。</li>
+<li>支付宝回调丢失后，后端还能主动确认交易结果。</li>
+<li>用户支付完成后，前端能够及时显示新状态。</li>
+</ul>
+<p>所以，这个项目用到了：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>技术</th><th>在项目中的职责</th></tr></thead><tbody><tr><td>Spring Boot</td><td>接收请求、执行订单和支付业务</td></tr><tr><td>MySQL</td><td>保存订单、支付流水、可靠消息和消费记录</td></tr><tr><td>支付宝 SDK</td><td>创建支付、接收通知、主动查单、关闭交易</td></tr><tr><td>RabbitMQ</td><td>延迟检查订单、传递支付成功事件、失败重试、跨实例通知</td></tr><tr><td>定时任务</td><td>扫描异常记录，补偿未完成的流程</td></tr><tr><td>SSE</td><td>从后端向浏览器推送订单状态</td></tr></tbody></table></div>
+<p><strong>重点：MySQL 保存本系统的业务状态；支付宝负责提供真实的资金交易事实。</strong></p>
+<p>RabbitMQ 和 SSE 都不负责直接认定“用户已经付款”。</p>
+<hr/>
+<h1 id="2-用户下单的时候发生什么">2. 用户下单的时候发生什么？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-用户下单的时候发生什么" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>假设用户在 <strong>12:00</strong> 创建一个 100 元的订单。</p>
+<p>前端请求：</p>
+<p><code>POST /orders</code></p>
+<p>后端入口：</p>
+<p><code>OrderController → OrderServiceImpl</code></p>
+<p>后端会：</p>
+<ol>
+<li>生成一个唯一的 <code>orderNo</code>（业务订单号）。</li>
+<li>在 <code>orders</code> 表保存订单，初始状态为 <code>WAIT_PAY</code>。</li>
+<li>计算订单的三个截止时间。</li>
+<li>在 <code>message_record</code> 表保存一条 <code>ORDER_TIMEOUT</code> 消息。</li>
+<li>等<strong>数据库事务提交成功后</strong>，再尝试把超时消息发送到 RabbitMQ。</li>
+</ol>
+<p>流程：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>用户下单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>OrderController</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>OrderServiceImpl</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── MySQL：保存 orders</span></span>
+<span data-line><span>   |         status = WAIT_PAY</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   └── MySQL：保存 message_record</span></span>
+<span data-line><span>             businessType = ORDER_TIMEOUT</span></span>
+<span data-line><span>             status = INIT</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>数据库事务提交</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>尝试发送 RabbitMQ 延迟消息</span></span></code></pre></figure>
+<p>这里有一个非常重要的设计：</p>
+<h2 id="订单和消息记录要一起保存">订单和消息记录，要一起保存<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#订单和消息记录要一起保存" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>如果只保存订单，再直接发送 MQ，可能出现：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>MySQL 创建订单成功</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>服务器突然宕机</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>RabbitMQ 消息没发出去</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>订单可能一直没有超时提醒</span></span></code></pre></figure>
+<p>这个 Demo 先在 MySQL 保存 <code>message_record</code>，就算 MQ 发送失败，消息记录仍然存在，可以以后补发。</p>
+<p>这叫：</p>
+<blockquote>
+<p><strong>本地消息表 / Transactional Outbox</strong></p>
+</blockquote>
+<p>注意：它不是让 MySQL 与 RabbitMQ 组成一个大事务，而是通过“<strong>先可靠落库，再异步投递，再失败补偿</strong>”来提高可靠性。</p>
+<hr/>
+<h1 id="3-订单为什么有三个超时时间">3. 订单为什么有三个超时时间？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-订单为什么有三个超时时间" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>这是这个 Demo 的一个重点。</p>
+<p>项目默认配置：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>时间</th><th>默认值</th><th>作用</th></tr></thead><tbody><tr><td>展示时间</td><td>60 秒</td><td>前端不再展示/发起新的支付</td></tr><tr><td>支付截止</td><td>15 分钟</td><td>支付宝交易的到期时间</td></tr><tr><td>安全关单时间</td><td>20 分钟</td><td>后端最早可以尝试安全关闭业务订单</td></tr></tbody></table></div>
+<p>假设：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>12:00:00 创建订单</span></span>
+<span data-line><span>    |</span></span>
+<span data-line><span>    ↓</span></span>
+<span data-line><span>12:01:00 展示期结束（60 秒）</span></span>
+<span data-line><span>    |</span></span>
+<span data-line><span>    ↓</span></span>
+<span data-line><span>12:15:00 支付宝交易到期（15 分钟）</span></span>
+<span data-line><span>    |</span></span>
+<span data-line><span>    ↓</span></span>
+<span data-line><span>12:20:00 开始允许安全关单（20 分钟）</span></span></code></pre></figure>
+<h2 id="为什么-60-秒后不立刻关闭订单">为什么 60 秒后不立刻关闭订单？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#为什么-60-秒后不立刻关闭订单" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>例如：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>12:00:59 用户扫码</span></span>
+<span data-line><span>    |</span></span>
+<span data-line><span>    ↓</span></span>
+<span data-line><span>12:01:00 前端二维码隐藏</span></span>
+<span data-line><span>    |</span></span>
+<span data-line><span>    ↓</span></span>
+<span data-line><span>12:01:05 用户在支付宝完成付款</span></span></code></pre></figure>
+<p>如果第 60 秒直接关闭订单，就可能出现：</p>
+<blockquote>
+<p>用户已经付钱，但商户订单被关闭。</p>
+</blockquote>
+<p>因此：</p>
+<p><strong>二维码展示结束 ≠ 支付宝交易结束 ≠ 业务订单已经关闭。</strong></p>
+<p>并且，即使到了第 20 分钟，后端也不会无条件关闭。</p>
+<p>它还要检查：</p>
+<ul>
+<li>订单是否仍然是 <code>WAIT_PAY</code>。</li>
+<li>是否真的达到安全关单时间。</li>
+<li>有没有 <code>WAIT_PAY</code>、<code>PAYING</code>、<code>UNKNOWN</code> 或 <code>SUCCESS</code> 等尚需确认的支付流水。</li>
+</ul>
+<p>只要还存在需要核实的交易，就不能贸然关闭订单。</p>
+<hr/>
+<h1 id="4-用户点击支付宝支付后发生什么">4. 用户点击“支付宝支付”后发生什么？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-用户点击支付宝支付后发生什么" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>前端可以选择两种入口：</p>
+<ul>
+<li><code>POST /payments/alipay</code>：电脑网站支付。</li>
+<li><code>POST /payments/alipay/qr</code>：当面付预创建二维码。</li>
+</ul>
+<p>后端进入：</p>
+<p><code>PaymentController → PaymentServiceImpl → AlipayService</code></p>
+<p>主要流程：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>用户点击支付</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>后端查询并锁定订单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>检查订单状态及时间</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>查找能否复用已有支付流水</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>创建或复用 payment_record</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>调用支付宝 SDK</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── 电脑网站支付：获取支付表单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   └── 当面付：获取二维码内容</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>返回给前端展示</span></span></code></pre></figure>
+<h2 id="为什么订单号和支付流水号不一样">为什么订单号和支付流水号不一样？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#为什么订单号和支付流水号不一样" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>这里有两个编号：</p>
+<p><strong>orderNo：业务订单号</strong></p>
+<p>表示：用户购买商品形成的那笔订单。</p>
+<p><strong>payNo：支付流水号</strong></p>
+<p>表示：针对这张订单发起的某次支付交易。</p>
+<p>向支付宝提交的商户交易号 <code>out_trade_no</code>，使用的是项目中的 <code>payNo</code>。</p>
+<p>为什么要分开？</p>
+<p>因为业务订单与第三方支付交易不是同一个概念。分开以后，系统可以单独追踪“订单状态”和“支付网关交易状态”。</p>
+<h2 id="如果用户重复点击支付呢">如果用户重复点击支付呢？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#如果用户重复点击支付呢" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>后端会查询是否已有 <code>WAIT_PAY</code>、<code>PAYING</code> 或 <code>UNKNOWN</code> 状态的支付流水。</p>
+<p>如果存在同一支付方式的未确认流水，优先复用，不随意生成新交易。</p>
+<p>如果已经有一种支付宝支付方式在处理中，则不允许直接切换到另一种方式。</p>
+<p>这样可以降低重复创建交易带来的混乱。</p>
+<hr/>
+<h1 id="5-用户付钱后后端怎么知道真的成功了">5. 用户付钱后，后端怎么知道真的成功了？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-用户付钱后后端怎么知道真的成功了" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>关键不是前端说“支付成功”。</p>
+<p>而是：</p>
+<blockquote>
+<p><strong>支付宝提供经过校验的真实交易结果。</strong></p>
+</blockquote>
+<p>这个 Demo 有两条确认路径：</p>
+<ol>
+<li>支付宝异步通知：正常情况下尽快告诉商户结果。</li>
+<li>商户主动查单：通知丢失或者结果不确定时补查。</li>
+</ol>
+<h2 id="51-支付宝异步通知">5.1 支付宝异步通知<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#51-支付宝异步通知" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>支付宝向商户服务器请求：</p>
+<p><code>POST /alipay/notify</code></p>
+<p>入口：</p>
+<p><code>AlipayNotifyController</code></p>
+<p>后端验证：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>支付宝异步通知</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>验证支付宝签名</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>校验 app_id</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>根据 out_trade_no 找支付流水</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>校验回调金额与本地金额</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>检查支付宝交易状态</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>确认为收款成功</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>更新 payment_record = SUCCESS</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>更新 orders = PAID</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>保存 ORDER_PAID 本地消息</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>数据库事务提交</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── 通知 RabbitMQ</span></span>
+<span data-line><span>   └── 通知 SSE</span></span></code></pre></figure>
+<p>这里特别要注意：</p>
+<h2 id="支付成功要同时更新两类记录">支付成功要同时更新两类记录<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#支付成功要同时更新两类记录" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><code>payment_record = SUCCESS</code>：说明这条支付流水已确认收款。</li>
+<li><code>orders = PAID</code>：说明业务订单确认已支付。</li>
+</ul>
+<p>这些核心更新，以及新增 <code>ORDER_PAID</code> 消息记录，都在<strong>同一个数据库事务</strong>中完成。</p>
+<p>事务提交成功后，系统才尝试向 RabbitMQ 发布消息、向前端推送状态。</p>
+<p>处理完成后，回调接口向支付宝返回 <code>success</code>；验签或业务处理失败时返回 <code>failure</code>。</p>
+<h2 id="52-为什么浏览器跳转回来不能算支付成功">5.2 为什么浏览器跳转回来不能算支付成功？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#52-为什么浏览器跳转回来不能算支付成功" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>电脑网站支付完成后，浏览器可能访问：</p>
+<p><code>GET /alipay/return</code></p>
+<p>但用户浏览器跳转只能表示“用户回到了商户页面”，不能作为收款凭证。</p>
+<p>这个 Demo 的返回页也是提示用户去查询订单结果，而不是在这里直接把订单改成 <code>PAID</code>。</p>
+<p><strong>重点：不能相信客户端自己报告的支付成功。</strong></p>
+<hr/>
+<h1 id="6-如果支付宝回调丢失了怎么办">6. 如果支付宝回调丢失了怎么办？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-如果支付宝回调丢失了怎么办" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>假设：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>用户支付宝付款成功</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>支付宝向商户发送通知</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>网络故障 / 服务短暂不可用</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>商户没收到成功通知</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>MySQL 订单还在 WAIT_PAY</span></span></code></pre></figure>
+<p>这个时候，系统不能只等异步通知。</p>
+<p>项目中的 <code>PaymentCheckJob</code> 会定期扫描待确认的支付流水，并调用 <code>PaymentServiceImpl</code> 主动向支付宝查单。</p>
+<p>默认扫描间隔：<strong>30 秒</strong>（并非每笔支付每 30 秒必查一次）。</p>
+<p>查到结果后，分情况处理：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>支付宝结果</th><th>系统怎么做</th></tr></thead><tbody><tr><td>确认支付成功</td><td>走统一的支付成功处理流程</td></tr><tr><td>仍等待付款</td><td>未过期继续等待；超过支付截止时间可尝试关闭网关交易</td></tr><tr><td>确认已关闭</td><td>将本地支付流水置为 <code>CLOSED</code></td></tr><tr><td>明确交易不存在</td><td>达到网关截止后，才能按未建单处理</td></tr><tr><td>结果不明确 / 查询异常</td><td>保留待确认状态，稍后继续查，不盲目认定失败</td></tr></tbody></table></div>
+<p>为什么不能“查询超时就认为没付款”？</p>
+<p>因为：</p>
+<blockquote>
+<p><strong>网络查询失败，不代表支付宝没有收到钱。</strong></p>
+</blockquote>
+<p>如果本地支付流水已经 <code>SUCCESS</code>，但订单仍是 <code>WAIT_PAY</code>，补偿任务也会重新向支付宝确认，再尝试修复订单状态。</p>
+<hr/>
+<h1 id="7-rabbitmq-的超时关单是怎么工作的">7. RabbitMQ 的超时关单是怎么工作的？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#7-rabbitmq-的超时关单是怎么工作的" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>创建订单后，系统发送一条 <code>ORDER_TIMEOUT</code> 消息。</p>
+<p>它进入 RabbitMQ 的延迟队列：</p>
+<p><code>order.timeout.delay.queue.v2</code></p>
+<p>默认队列 TTL 是 <strong>20 分钟</strong>。</p>
+<p>消息在队列中到期后，通过死信交换机转到真正的消费队列：</p>
+<p><code>order.timeout.queue</code></p>
+<p>然后：</p>
+<p><code>OrderTimeoutConsumer → OrderServiceImpl.closeIfWaiting</code></p>
+<p>完整流程：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>创建订单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>ORDER_TIMEOUT 消息</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>延迟队列（TTL：20 分钟）</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>TTL 到期</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>死信交换机转发</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>订单超时消费队列</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>OrderTimeoutConsumer</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>查询并锁定 MySQL 订单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── 已支付：不关单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── 尚未到安全关单时间：不关单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── 有支付流水待核实：不关单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   └── 满足安全条件：更新为 CLOSED</span></span></code></pre></figure>
+<p><strong>重点：RabbitMQ 的消息是“提醒检查”，不是“无条件关单命令”。</strong></p>
+<h2 id="ttl-和死信队列分别是什么">TTL 和死信队列分别是什么？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#ttl-和死信队列分别是什么" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>TTL：消息在队列中可存活的时间。</p>
+<p>死信交换机（DLX）：当消息到期或被拒绝时，可以把消息按配置重新路由到其他队列。</p>
+<p>这里利用了：</p>
+<blockquote>
+<p><strong>延迟队列 TTL + 死信转发 = 延迟执行订单超时检查。</strong></p>
+</blockquote>
+<p>同时要理解：消息到期不等于消费者一定在那一秒完成处理；它还要排队、路由、被消费。</p>
+<hr/>
+<h1 id="8-支付成功为什么还要发-order_paid-消息">8. 支付成功为什么还要发 ORDER_PAID 消息？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#8-支付成功为什么还要发-order_paid-消息" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>假设用户成功付款。</p>
+<p>除了把订单改成 <code>PAID</code>，电商系统往往还要：</p>
+<ul>
+<li>增加用户积分。</li>
+<li>发放优惠权益。</li>
+<li>通知其他业务系统。</li>
+<li>触发后续履约流程。</li>
+</ul>
+<p>这些事情不必全部塞进支付宝回调请求中同步执行。</p>
+<p>于是：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>支付宝收款确认</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>MySQL：orders = PAID</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>MySQL：保存 ORDER_PAID 消息</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>事务提交</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>RabbitMQ：order.paid.queue</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>OrderPaidConsumer</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>PaidEventServiceImpl</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>consumer_record 记录已处理</span></span></code></pre></figure>
+<p>注意：<strong>当前 Demo 主要演示消费记录和幂等，没有实际发积分、发券、发货。</strong></p>
+<h2 id="为什么消费者要做幂等">为什么消费者要做幂等？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#为什么消费者要做幂等" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>例如同一订单消息被投递了三次：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>ORDER_PAID（第一次）→ 处理成功</span></span>
+<span data-line><span>ORDER_PAID（第二次）→ 已处理，跳过</span></span>
+<span data-line><span>ORDER_PAID（第三次）→ 已处理，跳过</span></span></code></pre></figure>
+<p>项目通过 <code>consumer_record</code> 记录消费情况，并要求数据库具有：</p>
+<p><code>UNIQUE(consumer_name, business_id)</code></p>
+<p>例如：消费者名称为 <code>ORDER_PAID</code>，业务 ID 为订单号。</p>
+<p>这样即使 RabbitMQ 重新投递了不同消息 ID，只要对应的是同一张订单，也不能重复执行同一支付后业务。</p>
+<p><strong>重点：幂等依靠数据库业务唯一约束，而不是假设 RabbitMQ 只会投递一次。</strong></p>
+<hr/>
+<h1 id="9-如果-rabbitmq-发消息失败怎么办">9. 如果 RabbitMQ 发消息失败怎么办？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#9-如果-rabbitmq-发消息失败怎么办" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>假设：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>MySQL 已经提交订单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>准备发送 RabbitMQ</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>RabbitMQ 宕机</span></span></code></pre></figure>
+<p>因为消息已经记在 <code>message_record</code>，所以后端还知道“哪条消息没有成功发出”。</p>
+<p>消息发送状态主要有：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>状态</th><th>含义</th></tr></thead><tbody><tr><td><code>INIT</code></td><td>刚保存，等待发送</td></tr><tr><td><code>SENDING</code></td><td>正在发送</td></tr><tr><td><code>SENT</code></td><td>收到 Broker 发送确认</td></tr><tr><td><code>FAILED</code></td><td>发送失败，准备重试</td></tr><tr><td><code>DEAD</code></td><td>达到限制，停止普通自动重试</td></tr></tbody></table></div>
+<p>流程：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>message_record = INIT</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>发送 RabbitMQ</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── Broker 确认成功 → SENT</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   └── 发送失败 / 无法路由 → FAILED</span></span>
+<span data-line><span>                                    |</span></span>
+<span data-line><span>                                    ↓</span></span>
+<span data-line><span>                              MessageRetryJob</span></span>
+<span data-line><span>                                    |</span></span>
+<span data-line><span>                                    ↓</span></span>
+<span data-line><span>                                  再发送</span></span></code></pre></figure>
+<p><code>MessageRetryJob</code> 默认每 <strong>10 秒</strong>检查一次可重试消息，受重试时间和次数等条件限制。</p>
+<h2 id="confirm-ack-是不是消费者已处理">Confirm ACK 是不是“消费者已处理”？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#confirm-ack-是不是消费者已处理" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>不是。</p>
+<p>发送确认 <code>Confirm ACK</code> 表示 Broker 接收了消息；它不表示 <code>OrderPaidConsumer</code> 已经成功写入数据库。</p>
+<p>所以系统还要：</p>
+<ul>
+<li>使用 Return 回调检测消息无法路由。</li>
+<li>在消费者端使用手动 ACK。</li>
+<li>用 <code>consumer_record</code> 记录实际消费完成情况。</li>
+<li>对长期没有消费记录的已发送消息再次投递。</li>
+</ul>
+<p>这是“消息发出”和“业务处理完成”两个不同阶段。</p>
+<hr/>
+<h1 id="10-消费者执行失败后会怎样">10. 消费者执行失败后会怎样？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#10-消费者执行失败后会怎样" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>以 <code>ORDER_PAID</code> 消息为例。</p>
+<p>如果消费者执行失败：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>OrderPaidConsumer</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>业务处理出现异常</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>查看当前重试次数</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── 还能重试：发送到重试队列</span></span>
+<span data-line><span>   |                 |</span></span>
+<span data-line><span>   |                 ↓</span></span>
+<span data-line><span>   |            等待约 30 秒</span></span>
+<span data-line><span>   |                 |</span></span>
+<span data-line><span>   |                 ↓</span></span>
+<span data-line><span>   |            再回到支付成功队列</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   └── 超过重试上限：进入死信队列</span></span></code></pre></figure>
+<p>默认消费重试次数上限配置为 <strong>3</strong>。</p>
+<p>消费者发送重试消息时，会等待 Broker 确认；确认收到重试消息后才 ACK 原消息。如果无法确认重试消息已接收，则会保留原消息以供再次处理。</p>
+<p>订单超时消费者的处理方式有所不同：处理异常时拒绝消息，数据库超时扫描任务负责业务兜底。</p>
+<p>这里要分清两件事：</p>
+<ul>
+<li><strong>RabbitMQ 死信队列</strong>：放异常或无法正常消费的 MQ 消息。</li>
+<li><strong>MySQL 的 <code>message_record = DEAD</code></strong>：表示本地消息记录达到某种重试或恢复限制。</li>
+</ul>
+<p>它们不是同一张表，也不是完全相同的机制。</p>
+<hr/>
+<h1 id="11-定时补偿任务都在做什么">11. 定时补偿任务都在做什么？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#11-定时补偿任务都在做什么" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>这个 Demo 不把任何一个网络请求当成“永远可靠”。</p>
+<p>因此使用多个补偿任务：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>定时任务</th><th>主要解决的问题</th></tr></thead><tbody><tr><td><code>MessageRetryJob</code></td><td>本地消息未成功发送到 MQ</td></tr><tr><td><code>PaymentCheckJob</code></td><td>支付宝回调丢失、交易结果待确认</td></tr><tr><td><code>OrderTimeoutCheckJob</code></td><td>延迟关单消息丢失或没有被正常消费</td></tr><tr><td><code>OutboxRecoveryJob</code></td><td>付款消息缺失、发送成功却长期没有消费记录</td></tr><tr><td><code>DeadMessageRecoveryJob</code></td><td>符合条件的本地 DEAD 消息在 MQ 恢复后受限重投</td></tr><tr><td><code>AlipayBillReconcileJob</code></td><td>对支付宝日账单进行 T+1 对账</td></tr></tbody></table></div>
+<p>例如：RabbitMQ 整个停机 30 分钟。</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>创建订单成功</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>RabbitMQ 不可用</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>message_record 保留未发成功的消息</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>RabbitMQ 恢复</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>消息重试任务尝试补发</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>如果错过了超时消息，数据库扫描也可检查关单</span></span></code></pre></figure>
+<h2 id="补偿为什么会导致重复消息">补偿为什么会导致重复消息？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#补偿为什么会导致重复消息" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>系统宁可“再次检查已经处理过的事情”，也不能轻易遗漏重要业务。</p>
+<p>例如同一条消息确实送达 MQ，但生产者没收到确认；随后补偿任务可能再次投递。</p>
+<p>因此：</p>
+<blockquote>
+<p><strong>可靠投递 + 幂等消费，要配合使用。</strong></p>
+</blockquote>
+<p>没有幂等，重试就可能导致重复执行业务。</p>
+<hr/>
+<h1 id="12-前端怎么实时知道支付成功">12. 前端怎么实时知道支付成功？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#12-前端怎么实时知道支付成功" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>这个项目使用 <strong>SSE</strong>（Server-Sent Events）。</p>
+<p>前端可以订阅：</p>
+<p><code>GET /orders/{orderNo}/events</code></p>
+<p>后端：</p>
+<p><code>PaymentSseController → PaymentSseService</code></p>
+<p>流程：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>用户打开支付页面</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>浏览器建立 SSE 连接</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>后端登记该订单的订阅者</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>支付宝支付成功</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>订单状态事务提交</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>SSE 查询 MySQL 最新状态并推送</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>前端显示“支付成功”</span></span></code></pre></figure>
+<p>后端推送的是一个名为 <code>payment-status</code> 的事件。</p>
+<p>如果系统部署了多个 Spring Boot 实例，还会使用 RabbitMQ 的 Fanout 广播，让每个实例有机会通知连接在本机的浏览器。</p>
+<h2 id="sse-消息丢失怎么办">SSE 消息丢失怎么办？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#sse-消息丢失怎么办" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>项目还会：</p>
+<ul>
+<li>建立 SSE 连接时先查询一次状态。</li>
+<li>定期发送心跳，维持连接。</li>
+<li>定期重新核对当前有人订阅的订单状态。</li>
+<li>提供独立的查询接口 <code>GET /orders/{orderNo}/payment-status</code>。</li>
+</ul>
+<p>前端展示可能出现：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>展示结果</th><th>含义</th></tr></thead><tbody><tr><td><code>WAITING</code></td><td>订单待支付，仍处于展示期</td></tr><tr><td><code>PROCESSING</code></td><td>展示期结束，但支付宝交易截止时间未到</td></tr><tr><td><code>CONFIRMING</code></td><td>支付截止已过，本地还未确认最终结果</td></tr><tr><td><code>SUCCESS</code></td><td>订单已经 <code>PAID</code></td></tr><tr><td><code>CLOSED</code></td><td>订单已经 <code>CLOSED</code></td></tr></tbody></table></div>
+<p><strong>重点：SSE 只是“通知”。支付结果仍以服务端查到的订单状态为准。</strong></p>
+<hr/>
+<h1 id="13-数据库中四张核心表是什么关系">13. 数据库中四张核心表是什么关系？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#13-数据库中四张核心表是什么关系" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<h2 id="orders业务订单">orders：业务订单<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#orders业务订单" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>记录：订单编号、用户、金额、订单状态、时间边界等。</p>
+<p>例如：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>orderNo: O10001</span></span>
+<span data-line><span>amount: 100.00</span></span>
+<span data-line><span>status: WAIT_PAY → PAID</span></span></code></pre></figure>
+<h2 id="payment_record支付流水">payment_record：支付流水<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#payment_record支付流水" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>记录：支付流水号、关联订单号、支付方式、金额、支付宝交易号和流水状态。</p>
+<p>例如：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>payNo: P20001</span></span>
+<span data-line><span>orderNo: O10001</span></span>
+<span data-line><span>status: WAIT_PAY → SUCCESS</span></span></code></pre></figure>
+<h2 id="message_record本地消息">message_record：本地消息<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#message_record本地消息" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>记录：准备发送的 <code>ORDER_TIMEOUT</code> 或 <code>ORDER_PAID</code> 消息，以及发送状态、重试次数、错误等。</p>
+<p>例如：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>businessType: ORDER_PAID</span></span>
+<span data-line><span>businessId: O10001</span></span>
+<span data-line><span>status: INIT → SENDING → SENT</span></span></code></pre></figure>
+<h2 id="consumer_record消息消费记录">consumer_record：消息消费记录<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#consumer_record消息消费记录" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>记录：哪一个消费者已经完成了哪一个订单的业务处理，用于幂等去重。</p>
+<p>关系：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>orders（业务订单）</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── payment_record（实际支付流水）</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── message_record（待投递业务事件）</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   └── consumer_record（业务事件消费记录）</span></span></code></pre></figure>
+<p>此外，支付宝账单核对还会使用 <code>bill_reconcile_run</code> 和 <code>bill_reconcile_issue</code> 保存执行情况和对账差异。</p>
+<hr/>
+<h1 id="14-订单状态和支付流水状态有何区别">14. 订单状态和支付流水状态有何区别？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#14-订单状态和支付流水状态有何区别" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<h2 id="订单状态">订单状态<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#订单状态" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>主要只有三个：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>WAIT_PAY（待支付）</span></span>
+<span data-line><span>    |</span></span>
+<span data-line><span>    ├── 支付成功 → PAID</span></span>
+<span data-line><span>    |</span></span>
+<span data-line><span>    └── 确认安全超时 → CLOSED</span></span></code></pre></figure>
+<p>它回答：</p>
+<blockquote>
+<p><strong>这张业务订单现在能不能履约？</strong></p>
+</blockquote>
+<h2 id="支付流水状态">支付流水状态<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#支付流水状态" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>可能出现：</p>
+<ul>
+<li><code>WAIT_PAY</code>：尚未确认收款。</li>
+<li><code>PAYING</code>：处理中。</li>
+<li><code>UNKNOWN</code>：支付网关结果还不明确。</li>
+<li><code>SUCCESS</code>：已确认收款。</li>
+<li><code>FAILED</code>：支付页生成失败。</li>
+<li><code>CLOSED</code>：交易已确认关闭。</li>
+<li><code>REFUNDING</code> / <code>REFUNDED</code>：预留退款状态，并未实现完整退款接口。</li>
+</ul>
+<p>它回答：</p>
+<blockquote>
+<p><strong>对应的支付宝交易现在是什么情况？</strong></p>
+</blockquote>
+<h2 id="如果订单已经-closed但支付宝后来确认收款">如果订单已经 CLOSED，但支付宝后来确认收款？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#如果订单已经-closed但支付宝后来确认收款" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>这是异常情况，不能假装钱没收到。</p>
+<p>项目会保留<strong>真实收款事实</strong>，将支付流水记录为 <code>SUCCESS</code>，写异常日志，但不会把已经结束的业务订单直接重复当成新支付订单处理。</p>
+<p>这类异常通常需要人工对账、核实和退款等后续流程；<strong>当前 Demo 没有实现完整的自动退款业务。</strong></p>
+<hr/>
+<h1 id="15-支付宝日账单对账是干什么的">15. 支付宝日账单对账是干什么的？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#15-支付宝日账单对账是干什么的" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>异步通知和主动查单解决单笔交易的即时状态问题。</p>
+<p>但从财务角度，还要定期检查：</p>
+<blockquote>
+<p>支付宝认为收到的钱，与本系统记下的钱是否一致？</p>
+</blockquote>
+<p>这就是日账单对账。</p>
+<p>项目提供的思路：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>T+1 获取支付宝日账单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>读取支付宝交易记录</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>与本地 payment_record / orders 比较</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── 本地没有支付流水 → 记录异常</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── 金额不一致 → 记录异常，禁止自动确认</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── 本地状态不一致 → 重新向支付宝单笔查单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   └── 核实一致 → 不需要修复</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>保存对账结果和差异</span></span></code></pre></figure>
+<p>需要注意：</p>
+<ul>
+<li>账单本身不直接成为“随意改订单状态”的依据；需要时还会通过单笔查单二次确认。</li>
+<li>对账异常不一定能自动恢复，例如缺少本地订单、金额不一致。</li>
+<li>默认 <code>payment.bill.enabled = false</code>，需要配置接口权限才能启用；支付宝沙箱也不一定提供真实日账单。</li>
+</ul>
+<hr/>
+<h1 id="16-把整个-demo-串起来">16. 把整个 Demo 串起来<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#16-把整个-demo-串起来" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>假设一笔订单最终支付成功：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>用户创建订单</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>MySQL：orders = WAIT_PAY</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>MySQL：写入 ORDER_TIMEOUT 本地消息</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>事务提交后投递 RabbitMQ 延迟消息</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>用户发起支付宝支付</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>MySQL：创建或复用 payment_record</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>支付宝返回支付页面 / 二维码</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>用户完成付款</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── 支付宝异步通知</span></span>
+<span data-line><span>   |          |</span></span>
+<span data-line><span>   |          ↓</span></span>
+<span data-line><span>   |      验签、校验金额等</span></span>
+<span data-line><span>   |          |</span></span>
+<span data-line><span>   |          ↓</span></span>
+<span data-line><span>   |      确认收款成功</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   └── 如果回调丢失，定时任务主动查单</span></span>
+<span data-line><span>              |</span></span>
+<span data-line><span>              ↓</span></span>
+<span data-line><span>          确认收款成功</span></span>
+<span data-line><span>              |</span></span>
+<span data-line><span>              ↓</span></span>
+<span data-line><span>MySQL：payment_record = SUCCESS</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>MySQL：orders = PAID</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>MySQL：写入 ORDER_PAID 本地消息</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>事务提交</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ├── RabbitMQ → 订单支付后业务消费者</span></span>
+<span data-line><span>   |                      |</span></span>
+<span data-line><span>   |                      ↓</span></span>
+<span data-line><span>   |                幂等消费记录</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   └── SSE → 通知浏览器显示支付成功</span></span></code></pre></figure>
+<p>如果用户一直没有支付：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>订单 WAIT_PAY</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>展示期结束：不能继续发起新支付</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>支付宝支付截止：主动查单，必要时尝试关网关交易</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>到达安全关单时间</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>RabbitMQ 超时提醒 / 定时任务数据库扫描</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>确认没有未处理的支付流水</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>订单变 CLOSED</span></span>
+<span data-line><span>   |</span></span>
+<span data-line><span>   ↓</span></span>
+<span data-line><span>SSE 推送关闭状态</span></span></code></pre></figure>
+<hr/>
+<h1 id="17-应该按什么顺序阅读源码">17. 应该按什么顺序阅读源码？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#17-应该按什么顺序阅读源码" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>建议不要一开始就钻进所有 RabbitMQ 的交换机、路由键和死信配置。</p>
+<p>按照流程看会更容易。</p>
+<h2 id="第一遍理解用户请求">第一遍：理解用户请求<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#第一遍理解用户请求" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><code>OrderController</code>、<code>OrderServiceImpl</code>：创建、查询与关闭订单。</li>
+<li><code>PaymentController</code>、<code>PaymentServiceImpl</code>：创建支付宝支付。</li>
+<li><code>AlipayService</code>：对接支付宝接口。</li>
+</ul>
+<p>目标：理解订单号、支付流水号、三个时间边界。</p>
+<h2 id="第二遍理解支付成功">第二遍：理解支付成功<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#第二遍理解支付成功" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><code>AlipayNotifyController</code>：接收异步通知。</li>
+<li><code>PaymentServiceImpl</code>：确认收款、更新订单。</li>
+<li><code>PaymentStateMachine</code>：约束支付流水状态迁移。</li>
+<li><code>PaymentCheckJob</code>：补偿查单。</li>
+</ul>
+<p>目标：理解为什么一定要验签、查单、校验金额和做状态控制。</p>
+<h2 id="第三遍理解-rabbitmq">第三遍：理解 RabbitMQ<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#第三遍理解-rabbitmq" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><code>RabbitMQConfig</code>：交换机、队列、绑定关系。</li>
+<li><code>OrderMessageProducer</code>：消息发送。</li>
+<li><code>OrderTimeoutConsumer</code>：消费订单超时提醒。</li>
+<li><code>OrderPaidConsumer</code>：消费支付成功事件。</li>
+<li><code>PaidEventServiceImpl</code>：消费记录和去重。</li>
+</ul>
+<p>目标：理解 TTL、DLX、手动 ACK、幂等。</p>
+<h2 id="第四遍理解故障补偿">第四遍：理解故障补偿<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#第四遍理解故障补偿" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><code>MessageRecordServiceImpl</code>、<code>MessageRetryJob</code>。</li>
+<li><code>OutboxRecoveryService</code>、<code>OutboxRecoveryJob</code>。</li>
+<li><code>DeadMessageRecoveryService</code>、<code>DeadMessageRecoveryJob</code>。</li>
+<li><code>OrderTimeoutCheckJob</code>。</li>
+</ul>
+<p>目标：理解为什么“消息发出去”和“业务执行成功”是两回事。</p>
+<h2 id="第五遍理解通知与对账">第五遍：理解通知与对账<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#第五遍理解通知与对账" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><code>PaymentSseService</code>：状态推送。</li>
+<li><code>PaymentStatusQueryService</code>：统一返回前端状态。</li>
+<li><code>BillReconciliationService</code>：支付宝交易账单核对。</li>
+</ul>
+<p>目标：理解实时通知与最终资金一致性。</p>
+<hr/>
+<h1 id="18-学完这个-demo最需要记住什么">18. 学完这个 Demo，最需要记住什么？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#18-学完这个-demo最需要记住什么" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p><strong>第一：确认收款，不能相信前端。</strong></p>
+<p>必须使用可信的支付宝异步通知或者主动查单结果。</p>
+<p><strong>第二：订单超时，不等于立即关单。</strong></p>
+<p>前端展示超时、支付宝支付截止、业务安全关单，是三个不同时间点。</p>
+<p><strong>第三：重要业务事件，先落 MySQL 再发 MQ。</strong></p>
+<p>本地消息表可以帮助恢复数据库提交后、消息发送前发生的故障。</p>
+<p><strong>第四：Broker ACK 不等于消费者执行成功。</strong></p>
+<p>需要消费确认、消费记录、补投和幂等。</p>
+<p><strong>第五：不确定时先查清楚，不能随意标失败。</strong></p>
+<p>支付查询出错，不代表用户没付钱。</p>
+<p><strong>第六：补偿任务不是重复造轮子。</strong></p>
+<p>它们是处理消息丢失、系统宕机和状态不一致的兜底机制。</p></div></article><hr/><div class="page-footer"><div class="giscus" data-repo="mao-design/twikoo-netlify" data-repo-id="R_kgDOMdjY1Q" data-category="Announcements" data-category-id="DIC_kwDOMdjY1c4DC2zd" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-input-position="top" data-light-theme="light" data-dark-theme="dark" data-theme-url="/static/giscus" data-lang="zh-CN"></div></div></div><div class="right sidebar"><div class="graph"><h3>关系图谱</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-2" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#1-这个-demo-主要解决什么问题" data-for="1-这个-demo-主要解决什么问题">1. 这个 Demo 主要解决什么问题？</a></li><li class="depth-0"><a href="#2-用户下单的时候发生什么" data-for="2-用户下单的时候发生什么">2. 用户下单的时候发生什么？</a></li><li class="depth-1"><a href="#订单和消息记录要一起保存" data-for="订单和消息记录要一起保存">订单和消息记录，要一起保存</a></li><li class="depth-0"><a href="#3-订单为什么有三个超时时间" data-for="3-订单为什么有三个超时时间">3. 订单为什么有三个超时时间？</a></li><li class="depth-1"><a href="#为什么-60-秒后不立刻关闭订单" data-for="为什么-60-秒后不立刻关闭订单">为什么 60 秒后不立刻关闭订单？</a></li><li class="depth-0"><a href="#4-用户点击支付宝支付后发生什么" data-for="4-用户点击支付宝支付后发生什么">4. 用户点击“支付宝支付”后发生什么？</a></li><li class="depth-1"><a href="#为什么订单号和支付流水号不一样" data-for="为什么订单号和支付流水号不一样">为什么订单号和支付流水号不一样？</a></li><li class="depth-1"><a href="#如果用户重复点击支付呢" data-for="如果用户重复点击支付呢">如果用户重复点击支付呢？</a></li><li class="depth-0"><a href="#5-用户付钱后后端怎么知道真的成功了" data-for="5-用户付钱后后端怎么知道真的成功了">5. 用户付钱后，后端怎么知道真的成功了？</a></li><li class="depth-1"><a href="#51-支付宝异步通知" data-for="51-支付宝异步通知">5.1 支付宝异步通知</a></li><li class="depth-1"><a href="#支付成功要同时更新两类记录" data-for="支付成功要同时更新两类记录">支付成功要同时更新两类记录</a></li><li class="depth-1"><a href="#52-为什么浏览器跳转回来不能算支付成功" data-for="52-为什么浏览器跳转回来不能算支付成功">5.2 为什么浏览器跳转回来不能算支付成功？</a></li><li class="depth-0"><a href="#6-如果支付宝回调丢失了怎么办" data-for="6-如果支付宝回调丢失了怎么办">6. 如果支付宝回调丢失了怎么办？</a></li><li class="depth-0"><a href="#7-rabbitmq-的超时关单是怎么工作的" data-for="7-rabbitmq-的超时关单是怎么工作的">7. RabbitMQ 的超时关单是怎么工作的？</a></li><li class="depth-1"><a href="#ttl-和死信队列分别是什么" data-for="ttl-和死信队列分别是什么">TTL 和死信队列分别是什么？</a></li><li class="depth-0"><a href="#8-支付成功为什么还要发-order_paid-消息" data-for="8-支付成功为什么还要发-order_paid-消息">8. 支付成功为什么还要发 ORDER_PAID 消息？</a></li><li class="depth-1"><a href="#为什么消费者要做幂等" data-for="为什么消费者要做幂等">为什么消费者要做幂等？</a></li><li class="depth-0"><a href="#9-如果-rabbitmq-发消息失败怎么办" data-for="9-如果-rabbitmq-发消息失败怎么办">9. 如果 RabbitMQ 发消息失败怎么办？</a></li><li class="depth-1"><a href="#confirm-ack-是不是消费者已处理" data-for="confirm-ack-是不是消费者已处理">Confirm ACK 是不是“消费者已处理”？</a></li><li class="depth-0"><a href="#10-消费者执行失败后会怎样" data-for="10-消费者执行失败后会怎样">10. 消费者执行失败后会怎样？</a></li><li class="depth-0"><a href="#11-定时补偿任务都在做什么" data-for="11-定时补偿任务都在做什么">11. 定时补偿任务都在做什么？</a></li><li class="depth-1"><a href="#补偿为什么会导致重复消息" data-for="补偿为什么会导致重复消息">补偿为什么会导致重复消息？</a></li><li class="depth-0"><a href="#12-前端怎么实时知道支付成功" data-for="12-前端怎么实时知道支付成功">12. 前端怎么实时知道支付成功？</a></li><li class="depth-1"><a href="#sse-消息丢失怎么办" data-for="sse-消息丢失怎么办">SSE 消息丢失怎么办？</a></li><li class="depth-0"><a href="#13-数据库中四张核心表是什么关系" data-for="13-数据库中四张核心表是什么关系">13. 数据库中四张核心表是什么关系？</a></li><li class="depth-1"><a href="#orders业务订单" data-for="orders业务订单">orders：业务订单</a></li><li class="depth-1"><a href="#payment_record支付流水" data-for="payment_record支付流水">payment_record：支付流水</a></li><li class="depth-1"><a href="#message_record本地消息" data-for="message_record本地消息">message_record：本地消息</a></li><li class="depth-1"><a href="#consumer_record消息消费记录" data-for="consumer_record消息消费记录">consumer_record：消息消费记录</a></li><li class="depth-0"><a href="#14-订单状态和支付流水状态有何区别" data-for="14-订单状态和支付流水状态有何区别">14. 订单状态和支付流水状态有何区别？</a></li><li class="depth-1"><a href="#订单状态" data-for="订单状态">订单状态</a></li><li class="depth-1"><a href="#支付流水状态" data-for="支付流水状态">支付流水状态</a></li><li class="depth-1"><a href="#如果订单已经-closed但支付宝后来确认收款" data-for="如果订单已经-closed但支付宝后来确认收款">如果订单已经 CLOSED，但支付宝后来确认收款？</a></li><li class="depth-0"><a href="#15-支付宝日账单对账是干什么的" data-for="15-支付宝日账单对账是干什么的">15. 支付宝日账单对账是干什么的？</a></li><li class="depth-0"><a href="#16-把整个-demo-串起来" data-for="16-把整个-demo-串起来">16. 把整个 Demo 串起来</a></li><li class="depth-0"><a href="#17-应该按什么顺序阅读源码" data-for="17-应该按什么顺序阅读源码">17. 应该按什么顺序阅读源码？</a></li><li class="depth-1"><a href="#第一遍理解用户请求" data-for="第一遍理解用户请求">第一遍：理解用户请求</a></li><li class="depth-1"><a href="#第二遍理解支付成功" data-for="第二遍理解支付成功">第二遍：理解支付成功</a></li><li class="depth-1"><a href="#第三遍理解-rabbitmq" data-for="第三遍理解-rabbitmq">第三遍：理解 RabbitMQ</a></li><li class="depth-1"><a href="#第四遍理解故障补偿" data-for="第四遍理解故障补偿">第四遍：理解故障补偿</a></li><li class="depth-1"><a href="#第五遍理解通知与对账" data-for="第五遍理解通知与对账">第五遍：理解通知与对账</a></li><li class="depth-0"><a href="#18-学完这个-demo最需要记住什么" data-for="18-学完这个-demo最需要记住什么">18. 学完这个 Demo，最需要记住什么？</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>反向链接</h3><ul id="list-0" class="overflow"><li><a href="./时间线.base" class="internal">时间线</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>由 <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord 社区</a></li></ul></footer></div></div></body><script src="./static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="./static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="./static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="./static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="./postscript-aca70dfd.js" type="module" data-persist="true"></script></html>
